@@ -714,20 +714,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const servicios = document.querySelector('.services[data-hscroll-swipe]');
   if (servicios) {
     const visor = servicios.querySelector('.services-viewport');
+    const pistaServ = servicios.querySelector('.services-track');
     const anterior = servicios.querySelector('[data-services-prev]');
     const siguiente = servicios.querySelector('[data-services-next]');
+    // Según la anchura se desplaza el visor o la propia pista.
+    const caja = () => (pistaServ.scrollWidth > pistaServ.clientWidth + 4 ? pistaServ : visor);
     const paso = () => {
       const t = servicios.querySelector('.service-slide');
-      return t ? t.getBoundingClientRect().width + parseFloat(getComputedStyle(t.parentElement).columnGap || 0) : 300;
+      return t ? t.getBoundingClientRect().width + (parseFloat(getComputedStyle(pistaServ).columnGap) || 0) : 300;
     };
     const estado = () => {
-      const max = visor.scrollWidth - visor.clientWidth;
-      if (anterior) anterior.disabled = visor.scrollLeft <= 4;
-      if (siguiente) siguiente.disabled = visor.scrollLeft >= max - 4;
+      const c = caja();
+      const max = c.scrollWidth - c.clientWidth;
+      if (anterior) anterior.disabled = c.scrollLeft <= 4;
+      if (siguiente) siguiente.disabled = c.scrollLeft >= max - 4;
     };
-    if (anterior) anterior.addEventListener('click', () => visor.scrollBy({ left: -paso() }));
-    if (siguiente) siguiente.addEventListener('click', () => visor.scrollBy({ left: paso() }));
-    visor.addEventListener('scroll', estado, { passive: true });
+    if (anterior) anterior.addEventListener('click', () => caja().scrollBy({ left: -paso() }));
+    if (siguiente) siguiente.addEventListener('click', () => caja().scrollBy({ left: paso() }));
+    [visor, pistaServ].forEach(c => c.addEventListener('scroll', estado, { passive: true }));
     window.addEventListener('resize', estado);
     window.addEventListener('load', estado);
     estado();
