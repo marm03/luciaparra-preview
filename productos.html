@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261209-40">
+<link rel="stylesheet" href="css/style.css?v=20261214-41">
 </head>
 <body>
 
@@ -53,7 +53,15 @@
 
 <main>
 
-  <section class="page-hero">
+  <section class="page-hero has-image page-hero--productos">
+    <div class="page-hero-bg">
+      <picture>
+        <source media="(max-width: 700px)" srcset="img/cabecera-productos-movil.avif" type="image/avif">
+        <source media="(max-width: 700px)" srcset="img/cabecera-productos-movil.jpg" type="image/jpeg">
+        <source srcset="img/cabecera-productos.avif" type="image/avif">
+        <img fetchpriority="high" width="1920" height="539" src="img/cabecera-productos.jpg" alt="" role="presentation">
+      </picture>
+    </div>
     <div class="container">
       <div class="breadcrumb"><a href="index.html">Inicio</a> / Productos</div>
       <h1>Nuestros productos</h1>

@@ -567,6 +567,12 @@ p.lead {
   /* Sin desaturar: el velo oscuro superior ya unifica el tono */
   filter: none;
 }
+/* Productos: los regalos están a la derecha de la foto; el texto queda
+   sobre el fondo liso de la izquierda. */
+.page-hero--productos .page-hero-bg img { object-position: right center; }
+@media (max-width: 700px) {
+  .page-hero--productos .page-hero-bg img { object-position: center; }
+}
 .page-hero-bg::after {
   content: '';
   position: absolute;
