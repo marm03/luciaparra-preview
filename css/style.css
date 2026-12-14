@@ -22,6 +22,7 @@
   --hairline-on-dark: rgba(255, 255, 255, 0.14);
 
   --font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
   --maxw: 1180px;
   --radius: 2px;
@@ -3089,4 +3090,40 @@ picture { display: contents; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cita-menu { transition: none; transform: none; }
+}
+
+/* ==========================================================
+   Propuesta tipográfica: Cormorant Garamond (serif fina) para
+   títulos y nombre del logo; Poppins para textos, menú y botones.
+   font-size-adjust iguala el tamaño visual de la serif (de ojo
+   pequeño) al de Poppins, así no hay que retocar cada tamaño.
+   ========================================================== */
+h1, h2, h3,
+.hero h1,
+h2.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  font-size-adjust: 0.5;
+}
+.hero h1 { line-height: 1.02; }
+h2.section-title { line-height: 1.12; }
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+.logo small {
+  font-family: var(--font);
+  letter-spacing: 0.3em;
+  margin-top: 5px;
+}
+/* En móvil el hero queda con el nombre de la marca como titular */
+@media (max-width: 720px) {
+  .hero h1 { display: none; }
+  .hero-brand { margin-top: 0; }
+  .hero-brand-name { font-size: 46px; }
+  .hero-brand-sub { font-size: 10.5px; }
 }
