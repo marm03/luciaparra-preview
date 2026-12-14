@@ -3039,3 +3039,54 @@ picture { display: contents; }
     color: var(--cream-soft);
   }
 }
+
+/* ==========================================================
+   Menú de «Pedir cita»: WhatsApp, llamada y email.
+   Lo crea script.js y lo coloca bajo el botón pulsado.
+   ========================================================== */
+.cita-menu {
+  position: fixed;
+  z-index: 600;
+  width: 290px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  background: var(--white);
+  color: var(--charcoal);
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 48px -20px rgba(38, 34, 33, 0.45);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.cita-menu.is-open { opacity: 1; transform: none; }
+.cita-menu[hidden] { display: none; }
+.cita-menu a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px;
+  border-radius: var(--radius);
+  color: var(--charcoal);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease;
+}
+.cita-menu a + a { border-top: 1px solid var(--cream-line); }
+.cita-menu a:hover,
+.cita-menu a:focus-visible { background: var(--cream); outline: none; }
+.cita-menu svg { flex: none; width: 22px; height: 22px; }
+.cita-menu a:first-child svg { color: #25D366; }
+.cita-menu span { display: flex; flex-direction: column; min-width: 0; }
+.cita-menu small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--charcoal-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cita-menu { transition: none; transform: none; }
+}

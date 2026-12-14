@@ -916,4 +916,82 @@ document.addEventListener('DOMContentLoaded', () => {
       viaje = requestAnimationFrame(paso);
     }));
   }
+
+  // «Pedir cita»: en lugar de ir directamente al formulario, despliega
+  // tres formas de contactar (WhatsApp, llamada y email). Un solo menú
+  // para todos los botones; se coloca bajo el botón que se pulsa. Sin
+  // JS, el botón sigue llevando a su enlace de siempre.
+  const botonesCita = document.querySelectorAll('[data-cita]');
+  if (botonesCita.length) {
+    const icono = {
+      wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>',
+      tel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>',
+      mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.8 6.5 8.2 6.3 8.2-6.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+    };
+    const menuCita = document.createElement('div');
+    menuCita.className = 'cita-menu';
+    menuCita.id = 'menu-cita';
+    menuCita.setAttribute('role', 'menu');
+    menuCita.hidden = true;
+    menuCita.innerHTML = `
+      <a role="menuitem" href="https://wa.me/34616251830?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20cita%20en%20Luc%C3%ADa%20Parra%20Est%C3%A9tica%20y%20Salud." target="_blank" rel="noopener">${icono.wa}<span>WhatsApp<small>Escríbenos y te respondemos</small></span></a>
+      <a role="menuitem" href="tel:+34616251830">${icono.tel}<span>Llamar<small>616 25 18 30</small></span></a>
+      <a role="menuitem" href="mailto:info@luciaparraesteticaysalud.es?subject=Pedir%20cita">${icono.mail}<span>Email<small>info@luciaparraesteticaysalud.es</small></span></a>`;
+    document.body.appendChild(menuCita);
+    let botonActivo = null;
+
+    const colocar = () => {
+      if (!botonActivo) return;
+      const r = botonActivo.getBoundingClientRect();
+      const ancho = menuCita.offsetWidth;
+      const margen = 12;
+      let izq = r.right - ancho;
+      izq = Math.max(margen, Math.min(izq, window.innerWidth - ancho - margen));
+      // Si el botón está centrado en pantalla (hero en móvil), se centra el menú
+      if (r.width > window.innerWidth * 0.4) izq = Math.max(margen, r.left + (r.width - ancho) / 2);
+      let arriba = r.bottom + 10;
+      if (arriba + menuCita.offsetHeight > window.innerHeight - margen) arriba = Math.max(margen, r.top - menuCita.offsetHeight - 10);
+      menuCita.style.left = izq + 'px';
+      menuCita.style.top = arriba + 'px';
+    };
+    const cerrarCita = (devolverFoco) => {
+      if (!botonActivo) return;
+      menuCita.classList.remove('is-open');
+      menuCita.hidden = true;
+      botonActivo.setAttribute('aria-expanded', 'false');
+      if (devolverFoco) botonActivo.focus();
+      botonActivo = null;
+    };
+    const abrirCita = (boton) => {
+      botonActivo = boton;
+      boton.setAttribute('aria-expanded', 'true');
+      boton.setAttribute('aria-controls', 'menu-cita');
+      menuCita.hidden = false;
+      colocar();
+      requestAnimationFrame(() => menuCita.classList.add('is-open'));
+      menuCita.classList.add('is-open');
+    };
+    botonesCita.forEach(boton => boton.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (botonActivo === boton) { cerrarCita(false); return; }
+      cerrarCita(false);
+      abrirCita(boton);
+      if (e.detail === 0) menuCita.querySelector('a').focus();
+    }));
+    document.addEventListener('click', (e) => {
+      if (botonActivo && !menuCita.contains(e.target) && !e.target.closest('[data-cita]')) cerrarCita(false);
+    });
+    menuCita.addEventListener('click', (e) => { if (e.target.closest('a')) cerrarCita(false); });
+    document.addEventListener('keydown', (e) => {
+      if (!botonActivo) return;
+      if (e.key === 'Escape') { cerrarCita(true); return; }
+      const items = [...menuCita.querySelectorAll('a')];
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    });
+    window.addEventListener('resize', colocar);
+    window.addEventListener('scroll', colocar, { passive: true });
+  }
+
 });
