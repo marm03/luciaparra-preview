@@ -2986,11 +2986,3 @@ picture { display: contents; }
   .slider-viewport, .services-viewport, .home-product-grid,
   .pillars, .work-gallery { scroll-behavior: auto; }
 }
-
-/* Portada, «Nuestra filosofía»: la foto venía más saturada, anaranjada
-   y oscura que la del hero. Se suaviza para que las dos compartan tono:
-   menos saturación, más luz y algo menos de contraste. */
-.philosophy-media img,
-.media--photo.about-media.philosophy-media img {
-  filter: saturate(0.58) brightness(1.2) contrast(0.92);
-}
