@@ -249,8 +249,8 @@ p.lead {
   width: 40px;
   height: 40px;
   background-color: currentColor;
-  -webkit-mask: url('../img/isotipo.png') center / contain no-repeat;
-          mask: url('../img/isotipo.png') center / contain no-repeat;
+  -webkit-mask: url('../img/isotipo.png?v=2') center / contain no-repeat;
+          mask: url('../img/isotipo.png?v=2') center / contain no-repeat;
 }
 .logo-text {
   display: flex;
