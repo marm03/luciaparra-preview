@@ -194,7 +194,7 @@ p.lead {
 }
 /* Sobre la imagen: contenido en claro para que se lea */
 .site-header .logo,
-.site-header .logo span,
+.site-header .logo small,
 .site-header .nav-links a {
   color: var(--cream);
   transition: color 0.5s ease;
@@ -218,7 +218,7 @@ p.lead {
 .site-header.is-scrolled .nav-links a {
   color: var(--charcoal);
 }
-.site-header.is-scrolled .logo span { color: var(--charcoal-soft); }
+.site-header.is-scrolled .logo small { color: var(--charcoal-soft); }
 .site-header.is-scrolled .nav-links a::after { background: var(--charcoal); }
 .site-header.is-scrolled .nav-links a:hover,
 .site-header.is-scrolled .nav-links a.active { color: var(--charcoal); }
@@ -237,10 +237,26 @@ p.lead {
   letter-spacing: 0.06em;
   color: var(--charcoal);
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   line-height: 1.1;
 }
-.logo span {
+/* Isotipo (flor de loto). Se pinta con el color del texto del logo
+   mediante una máscara: blanco sobre la foto del hero y oscuro cuando
+   la cabecera pasa a fondo blanco, igual que el nombre. */
+.logo-mark {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background-color: currentColor;
+  -webkit-mask: url('../img/isotipo.png') center / contain no-repeat;
+          mask: url('../img/isotipo.png') center / contain no-repeat;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+.logo small {
   font-size: 10.5px;
   font-weight: 400;
   letter-spacing: 0.32em;
@@ -2158,7 +2174,7 @@ button:focus-visible,
 @media (max-width: 400px) {
   .header-inner { padding-left: 20px; padding-right: 20px; }
   .logo { font-size: 18px; }
-  .logo span { letter-spacing: 0.22em; }
+  .logo small { letter-spacing: 0.22em; }
 }
 
 /* ==========================================================
@@ -2985,4 +3001,10 @@ picture { display: contents; }
 @media (prefers-reduced-motion: reduce) {
   .slider-viewport, .services-viewport, .home-product-grid,
   .pillars, .work-gallery { scroll-behavior: auto; }
+}
+
+/* En móvil el logo es solo el isotipo, algo más grande */
+@media (max-width: 720px) {
+  .logo-text { display: none; }
+  .logo-mark { width: 44px; height: 44px; }
 }
