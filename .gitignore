@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+._*
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Logs y temporales
+*.log
+.cache/
+tmp/
+
+# Herramientas locales, no forman parte de la web
+.claude/
+.freebuff/
+
+# Copias de trabajo generadas al previsualizar con caché invalidada
+_pv*.html
+_v.html
+_tmp*.html

@@ -1,0 +1,88 @@
+# =============================================================
+#  Lucía Parra Estética y Salud — configuración del servidor
+# =============================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- Todo el tráfico por HTTPS -----------------------------
+  # Se comprueban las dos formas porque en IONOS las peticiones
+  # llegan a través de un proxy: la variable HTTPS puede venir
+  # vacía aunque el visitante sí esté navegando cifrado.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # --- Un único dominio canónico: sin www --------------------
+  # Evita que Google indexe la misma web dos veces.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # --- Páginas renombradas -----------------------------------
+  # "Quiénes somos" pasó a llamarse "Clínica": los enlaces antiguos
+  # (Google, redes, marcadores) siguen funcionando.
+  RewriteRule ^quienes-somos\.html$ /clinica.html [R=301,L]
+</IfModule>
+
+# --- Tipos de archivo ----------------------------------------
+# Las fotos se sirven en AVIF (con JPG de respaldo). Como más abajo
+# se activa "nosniff", el servidor tiene que declarar bien el tipo o
+# el navegador las rechazaría.
+AddType image/avif .avif
+
+# --- Compresión ---------------------------------------------
+# El HTML, el CSS y el JS se envían comprimidos; las imágenes no,
+# porque JPG, WebP y AVIF ya vienen comprimidos de origen.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE image/svg+xml application/json
+</IfModule>
+
+# --- Caché del navegador ------------------------------------
+# Las imágenes son lo que más pesa: cachearlas un año hace que
+# la segunda visita sea casi instantánea. El HTML no se cachea,
+# para que los cambios de contenido se vean al momento.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg              "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/webp              "access plus 1 year"
+  ExpiresByType image/avif              "access plus 1 year"
+  ExpiresByType image/x-icon            "access plus 1 year"
+  ExpiresByType text/css                "access plus 1 month"
+  ExpiresByType application/javascript  "access plus 1 month"
+  ExpiresByType text/html               "access plus 0 seconds"
+</IfModule>
+
+# --- Cabeceras de seguridad ---------------------------------
+<IfModule mod_headers.c>
+  # Impide que otro sitio incruste la web en un iframe
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Evita que el navegador adivine tipos de archivo
+  Header always set X-Content-Type-Options "nosniff"
+  # No filtra la URL completa al salir hacia otro dominio
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Obliga al navegador a usar HTTPS durante un año sin pasar por la
+  # redirección: elimina la primera petición en claro.
+  # Va sin condición a propósito. En este servidor no llega
+  # X-Forwarded-Proto y, aunque PHP sí ve HTTPS=on, Apache no expone esa
+  # variable a mod_headers, así que cualquier "env=" dejaba la cabecera
+  # sin emitir. Como todo el tráfico se redirige a HTTPS con un 301 y el
+  # certificado es un wildcard gestionado por IONOS que se renueva solo,
+  # emitirla siempre no añade riesgo.
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# --- Página de inicio ---------------------------------------
+DirectoryIndex index.html
+
+# --- Página de error propia ---------------------------------
+# Sin esto, un enlace roto acababa en el 404 en inglés del servidor,
+# sin marca ni forma de volver al sitio.
+ErrorDocument 404 /404.html
+
+# --- Archivos que no deben servirse -------------------------
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
