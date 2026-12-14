@@ -375,8 +375,70 @@ p.lead {
 }
 .mega-all span { display: inline-block; transition: transform var(--transition); }
 .mega-all:hover span { transform: translateX(4px); }
+/* En el menú móvil el megamenú se convierte en un desplegable: al tocar
+   «Tratamientos» aparecen debajo sus categorías (el JS pone is-expanded).
+   Solo se muestran las categorías, sin los tratamientos de cada una,
+   para que la lista quepa en el panel. */
 @media (max-width: 1100px) {
-  .mega { display: none; }
+  .mega {
+    display: none;
+    position: static;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .mega::before { display: none; }
+  .has-mega.is-expanded > .mega { display: block; }
+  .mega-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 0 4px 16px;
+    border-left: 1px solid var(--hairline-on-dark);
+    margin-top: 16px;
+  }
+  .mega-col { display: contents; }
+  .mega-col ul { display: none; }
+  .site-header .nav-links .mega a.mega-cat,
+  .site-header.is-scrolled .nav-links .mega a.mega-cat {
+    color: var(--cream-muted);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    margin: 0;
+  }
+  .mega-foot {
+    padding: 16px 0 0 16px;
+    border: 0;
+    border-left: 1px solid var(--hairline-on-dark);
+    justify-content: flex-start;
+  }
+  .site-header .nav-links .mega a.mega-all,
+  .site-header.is-scrolled .nav-links .mega a.mega-all { font-size: 12px; }
+  /* Flecha que indica que «Tratamientos» se despliega */
+  .has-mega > a { padding-right: 22px; }
+  .has-mega > a::before {
+    content: '';
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-75%) rotate(45deg);
+    transition: transform var(--transition);
+  }
+  .has-mega.is-expanded > a::before { transform: translateY(-25%) rotate(-135deg); }
+  /* Con el desplegable abierto la lista puede no caber: el panel hace
+     scroll y empieza arriba en lugar de centrado. */
+  .nav-links { overflow-y: auto; }
+  .nav-links:has(.is-expanded) { justify-content: flex-start; padding-top: 110px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mega, .has-mega:hover > .mega, .has-mega:focus-within > .mega { transform: none; transition: none; }

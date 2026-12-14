@@ -65,7 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   if (overlay) overlay.addEventListener('click', closeMenu);
-  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMenu));
+  // «Tratamientos» no cierra el menú móvil: ahí despliega sus categorías.
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    if (a.parentElement.classList.contains('has-mega')) return;
+    a.addEventListener('click', closeMenu);
+  });
 
   // Megamenú de Tratamientos: se abre solo con CSS (hover y foco). Aquí
   // solo se cierra al elegir un enlace (en la propia página de
@@ -82,6 +86,28 @@ document.addEventListener('DOMContentLoaded', () => {
     megaItem.addEventListener('focusin', (e) => {
       if (e.target === megaItem.firstElementChild) megaItem.classList.remove('is-closed');
     });
+    // Menú móvil (mismo corte que el CSS, 1100px): tocar «Tratamientos»
+    // abre y cierra el desplegable de categorías en lugar de navegar.
+    const enlaceTratamientos = megaItem.firstElementChild;
+    const menuMovil = window.matchMedia('(max-width: 1100px)');
+    const plegar = (abierto) => {
+      megaItem.classList.toggle('is-expanded', abierto);
+      megaItem.classList.remove('is-closed');
+      if (menuMovil.matches) enlaceTratamientos.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      else enlaceTratamientos.removeAttribute('aria-expanded');
+    };
+    enlaceTratamientos.addEventListener('click', (e) => {
+      if (!menuMovil.matches) return;
+      e.preventDefault();
+      plegar(!megaItem.classList.contains('is-expanded'));
+    });
+    menuMovil.addEventListener('change', () => plegar(false));
+    plegar(false);
+    toggle && toggle.addEventListener('click', () => {
+      if (!navLinks.classList.contains('is-open')) plegar(false);
+    });
+    if (overlay) overlay.addEventListener('click', () => plegar(false));
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && megaItem.matches(':hover, :focus-within')) {
         megaItem.firstElementChild.focus();
