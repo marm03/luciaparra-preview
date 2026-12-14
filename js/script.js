@@ -67,6 +67,29 @@ document.addEventListener('DOMContentLoaded', () => {
   if (overlay) overlay.addEventListener('click', closeMenu);
   document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', closeMenu));
 
+  // Megamenú de Tratamientos: se abre solo con CSS (hover y foco). Aquí
+  // solo se cierra al elegir un enlace (en la propia página de
+  // Tratamientos el ratón seguiría encima y el panel taparía la sección)
+  // y con Escape. Vuelve a poder abrirse al sacar el ratón.
+  const megaItem = document.querySelector('.has-mega');
+  if (megaItem) {
+    const cerrarMega = () => megaItem.classList.add('is-closed');
+    megaItem.querySelectorAll('.mega a').forEach(a => a.addEventListener('click', () => {
+      cerrarMega();
+      a.blur();
+    }));
+    megaItem.addEventListener('mouseleave', () => megaItem.classList.remove('is-closed'));
+    megaItem.addEventListener('focusin', (e) => {
+      if (e.target === megaItem.firstElementChild) megaItem.classList.remove('is-closed');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && megaItem.matches(':hover, :focus-within')) {
+        megaItem.firstElementChild.focus();
+        cerrarMega();
+      }
+    });
+  }
+
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length && !sinMovimiento) {
     // Escalonado: dentro de una misma rejilla cada elemento entra un poco

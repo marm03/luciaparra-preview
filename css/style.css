@@ -280,6 +280,108 @@ p.lead {
 .nav-links a:hover::after,
 .nav-links a.active::after { width: 100%; }
 
+/* ---------- Megamenú de Tratamientos (solo escritorio) ----------
+   Se abre al pasar el ratón por «Tratamientos» o al llegar con el
+   teclado (focus-within). Ocupa todo el ancho bajo la cabecera y es
+   siempre oscuro, como el menú móvil, para leerse igual tanto con la
+   cabecera transparente como con la blanca. */
+.mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  background: var(--charcoal);
+  color: var(--cream-muted);
+  border-top: 1px solid var(--hairline-on-dark);
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+/* Puente invisible: cubre el hueco entre el enlace y el panel para que
+   el menú no se cierre al bajar el ratón. */
+.mega::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 100%;
+  height: 32px;
+}
+.has-mega:hover > .mega,
+.has-mega:focus-within > .mega {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+.has-mega.is-closed > .mega {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+}
+.has-mega:hover > a::after,
+.has-mega:focus-within > a::after { width: 100%; }
+.mega-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 40px 32px 32px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px;
+}
+.mega-col ul { margin: 0 0 26px; }
+.mega-col ul:last-child { margin-bottom: 0; }
+.mega-col li + li { margin-top: 9px; }
+.site-header .nav-links .mega a,
+.site-header.is-scrolled .nav-links .mega a {
+  color: var(--cream-muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-bottom: 0;
+}
+.site-header .nav-links .mega a::after { display: none; }
+.site-header .nav-links .mega a.mega-cat,
+.site-header.is-scrolled .nav-links .mega a.mega-cat {
+  display: block;
+  color: var(--cream);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.site-header .nav-links .mega a:hover,
+.site-header.is-scrolled .nav-links .mega a:hover {
+  color: var(--white);
+}
+.mega-foot {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 18px 32px 26px;
+  border-top: 1px solid var(--hairline-on-dark);
+  display: flex;
+  justify-content: flex-end;
+}
+.site-header .nav-links .mega a.mega-all,
+.site-header.is-scrolled .nav-links .mega a.mega-all {
+  color: var(--cream);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mega-all span { display: inline-block; transition: transform var(--transition); }
+.mega-all:hover span { transform: translateX(4px); }
+@media (max-width: 1100px) {
+  .mega { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega, .has-mega:hover > .mega, .has-mega:focus-within > .mega { transform: none; transition: none; }
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -1637,8 +1739,8 @@ button:focus-visible,
   .cat-nav { top: 76px; }
   .section[id], .treatment[id], .service-panel[id] { scroll-margin-top: 130px; }
   .hero-scroll { display: none; }
-  /* El recorte lateral es mayor: mantiene el rostro dentro del encuadre */
-  .hero-bg img { object-position: 26% center; }
+  /* En móvil se carga la foto vertical, con el rostro centrado */
+  .hero-bg img { object-position: center; }
   .about-media { min-height: 0; }
   /* Marca colaboradora: la imagen abre la sección a sangre. En móvil se
      usa la versión apaisada y la caja adopta su proporción nativa
