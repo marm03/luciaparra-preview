@@ -653,8 +653,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const desborda = pista.scrollWidth > pista.clientWidth + 8 ||
                        viewport.scrollWidth > viewport.clientWidth + 8;
       if (!desborda) return;
-      // Con «reducir movimiento» se queda como carrusel deslizable.
-      if (sinMovimiento) {
+      // Con «reducir movimiento», o en los carruseles marcados con
+      // data-hscroll-swipe (Nuestros servicios), se pasa solo deslizando.
+      if (sinMovimiento || bloque.hasAttribute('data-hscroll-swipe')) {
         bloque.classList.add('is-swipe');
         pintar(0);
         return;
@@ -706,6 +707,31 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('load', medir);
     medir();
   });
+
+  // Flechas del carrusel de Nuestros servicios (en ordenador, donde no
+  // se desliza con el dedo). Avanzan una tarjeta y se desactivan en
+  // los extremos.
+  const servicios = document.querySelector('.services[data-hscroll-swipe]');
+  if (servicios) {
+    const visor = servicios.querySelector('.services-viewport');
+    const anterior = servicios.querySelector('[data-services-prev]');
+    const siguiente = servicios.querySelector('[data-services-next]');
+    const paso = () => {
+      const t = servicios.querySelector('.service-slide');
+      return t ? t.getBoundingClientRect().width + parseFloat(getComputedStyle(t.parentElement).columnGap || 0) : 300;
+    };
+    const estado = () => {
+      const max = visor.scrollWidth - visor.clientWidth;
+      if (anterior) anterior.disabled = visor.scrollLeft <= 4;
+      if (siguiente) siguiente.disabled = visor.scrollLeft >= max - 4;
+    };
+    if (anterior) anterior.addEventListener('click', () => visor.scrollBy({ left: -paso() }));
+    if (siguiente) siguiente.addEventListener('click', () => visor.scrollBy({ left: paso() }));
+    visor.addEventListener('scroll', estado, { passive: true });
+    window.addEventListener('resize', estado);
+    window.addEventListener('load', estado);
+    estado();
+  }
 
 
   // Portada, «Qué ofrecemos / Qué nos diferencia / Quién está detrás»:

@@ -3158,3 +3158,26 @@ h2.section-title { line-height: 1.12; }
 .btn { font-size: 12px; }
 .site-header .nav-links .mega a.mega-cat { font-weight: 500; }
 .footer-logo { font-family: var(--font-display); font-weight: 500; }
+
+/* Nuestros servicios: carrusel que solo se pasa deslizando (o con las
+   flechas en ordenador). La última ficha lleva el botón de tratamientos. */
+.services-nav { margin-top: 36px; }
+.services-nav .slider-btn {
+  border-color: var(--hairline-on-dark);
+  color: var(--cream);
+}
+.services-nav .slider-btn:hover:not(:disabled) {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--charcoal);
+}
+@media (hover: none) {
+  .services-nav { display: none; }
+}
+.services .card--highlight { display: flex; flex-direction: column; }
+.services .card--highlight .service-slide-btn {
+  align-self: flex-start;
+  margin-top: 26px;
+  margin-bottom: 18px;
+}
+.services .card--highlight .card-link { margin-top: 0; padding-top: 0; }
