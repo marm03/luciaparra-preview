@@ -619,6 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // deja como está.
   const cabecera = document.querySelector('.site-header');
   const dos = n => String(n).padStart(2, '0');
+  const soloDeslizar = window.matchMedia('(hover: none), (max-width: 1100px)');
   document.querySelectorAll('.hscroll').forEach(bloque => {
     const viewport = bloque.querySelector('.hscroll-viewport');
     const pista = bloque.querySelector('.hscroll-track');
@@ -648,11 +649,19 @@ document.addEventListener('DOMContentLoaded', () => {
       bloque.classList.remove('is-scroll-driven');
       bloque.style.height = '';
       pista.style.transform = '';
-      if (sinMovimiento) return;
+      bloque.classList.remove('is-swipe');
       // Primero, en su forma normal: si todo cabe a lo ancho, nada que hacer.
       const desborda = pista.scrollWidth > pista.clientWidth + 8 ||
                        viewport.scrollWidth > viewport.clientWidth + 8;
       if (!desborda) return;
+      // En pantallas táctiles (y en móvil/tablet) el carrusel solo se pasa
+      // deslizando en horizontal: el scroll vertical mueve la página, no
+      // las tarjetas. Lo mismo con «reducir movimiento».
+      if (sinMovimiento || soloDeslizar.matches) {
+        bloque.classList.add('is-swipe');
+        pintar(0);
+        return;
+      }
       // Luego se mide ya en modo fijo, que es como se va a ver.
       bloque.classList.add('is-scroll-driven');
       bloque.style.setProperty('--hscroll-top', (cabecera ? cabecera.offsetHeight : 80) + 'px');
@@ -664,12 +673,13 @@ document.addEventListener('DOMContentLoaded', () => {
       mover();
     };
 
-    // Sin modo scroll: el contador sigue al deslizar con el dedo.
-    viewport.addEventListener('scroll', () => {
+    // Sin modo scroll: el contador sigue al deslizar con el dedo. Según la
+    // anchura, lo que se desplaza es el visor o la propia pista.
+    [viewport, pista].forEach(caja => caja.addEventListener('scroll', () => {
       if (bloque.classList.contains('is-scroll-driven')) return;
-      const max = viewport.scrollWidth - viewport.clientWidth;
-      pintar(max > 0 ? viewport.scrollLeft / max : 0);
-    }, { passive: true });
+      const max = caja.scrollWidth - caja.clientWidth;
+      if (max > 0) pintar(caja.scrollLeft / max);
+    }, { passive: true }));
 
     // Con el teclado: al llegar con Tab a un elemento, la página se
     // desplaza hasta el punto en que queda a la vista.

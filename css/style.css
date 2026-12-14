@@ -2951,3 +2951,38 @@ picture { display: contents; }
   }
   .treat-content > .section[id]::before { transform: translateX(-50%) scaleX(1); }
 }
+
+/* ==========================================================
+   Carruseles: solo se mueven en horizontal y pasan de una tarjeta en
+   una tarjeta. overflow-y: hidden evita que el carrusel se desplace
+   también en vertical al deslizar en diagonal; scroll-snap-stop hace
+   que cada gesto avance exactamente una tarjeta, con la animación de
+   encaje del navegador, en vez de saltarse varias de golpe.
+   ========================================================== */
+.slider-viewport,
+.services-viewport,
+.home-product-grid {
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+}
+.slide,
+.services .service-slide,
+.home-product-grid .product-card { scroll-snap-stop: always; }
+@media (max-width: 720px) {
+  .pillars,
+  .work-gallery {
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+  }
+  .pillars .pillar,
+  .work-gallery > * { scroll-snap-stop: always; }
+}
+/* Nuestro trabajo en móvil: con el carrusel deslizable se ve también
+   el contador y la barra de progreso. */
+.is-swipe .hscroll-progress { display: flex; }
+@media (prefers-reduced-motion: reduce) {
+  .slider-viewport, .services-viewport, .home-product-grid,
+  .pillars, .work-gallery { scroll-behavior: auto; }
+}
