@@ -483,6 +483,17 @@ p.lead {
      libre el espacio de la derecha para el texto */
   object-position: left center;
 }
+/* Foto de portada apaisada: el rostro está en el centro. Se amplía y se
+   desplaza a la izquierda para dejar libre la derecha, donde va el texto.
+   En móvil se usa la foto vertical, sin desplazar. */
+@media (min-width: 721px) {
+  .hero-bg img {
+    width: 140%;
+    max-width: none;
+    margin-left: -40%;
+    object-position: center;
+  }
+}
 /* Velo suave: la foto es luminosa. Se refuerza en el lado del texto
    y en los extremos, sin apagar el rostro. */
 .hero-bg::after {
