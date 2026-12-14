@@ -3008,3 +3008,31 @@ picture { display: contents; }
   .logo-text { display: none; }
   .logo-mark { width: 56px; height: 38px; }
 }
+
+/* Portada en móvil: como el logo solo muestra el isotipo, el nombre del
+   centro aparece en el hero en lugar de «Belleza · Salud · Bienestar». */
+.hero-brand { display: none; }
+@media (max-width: 720px) {
+  .hero-kicker { display: none; }
+  .hero-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    color: var(--cream);
+  }
+  .hero-brand-name {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+  }
+  .hero-brand-sub {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--cream-soft);
+  }
+}
