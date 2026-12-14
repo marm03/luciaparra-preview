@@ -3127,3 +3127,34 @@ h2.section-title { line-height: 1.12; }
   .hero-brand-name { font-size: 46px; }
   .hero-brand-sub { font-size: 10.5px; }
 }
+
+/* Etiquetas en mayúsculas y botones: peso más ligero y algo más de
+   aire entre letras, para que acompañen a la serif fina de los títulos. */
+.eyebrow,
+.btn,
+.nav-links a,
+.site-header .nav-links .mega a.mega-cat,
+.site-header .nav-links .mega a.mega-all,
+.hero-kicker,
+.media-tag,
+.card-link,
+.cat-nav a,
+.zone-group h4,
+.testimonial .who,
+.footer-grid h4,
+.work-group-title,
+.product-filter,
+.product-tag,
+.read-more,
+.treat-sidebar-cat {
+  font-weight: 400;
+}
+.eyebrow,
+.btn,
+.card-link,
+.read-more,
+.footer-grid h4,
+.work-group-title { letter-spacing: 0.24em; }
+.btn { font-size: 12px; }
+.site-header .nav-links .mega a.mega-cat { font-weight: 500; }
+.footer-logo { font-family: var(--font-display); font-weight: 500; }
