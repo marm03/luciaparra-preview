@@ -619,7 +619,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // deja como está.
   const cabecera = document.querySelector('.site-header');
   const dos = n => String(n).padStart(2, '0');
-  const soloDeslizar = window.matchMedia('(hover: none), (max-width: 1100px)');
   document.querySelectorAll('.hscroll').forEach(bloque => {
     const viewport = bloque.querySelector('.hscroll-viewport');
     const pista = bloque.querySelector('.hscroll-track');
@@ -654,10 +653,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const desborda = pista.scrollWidth > pista.clientWidth + 8 ||
                        viewport.scrollWidth > viewport.clientWidth + 8;
       if (!desborda) return;
-      // En pantallas táctiles (y en móvil/tablet) el carrusel solo se pasa
-      // deslizando en horizontal: el scroll vertical mueve la página, no
-      // las tarjetas. Lo mismo con «reducir movimiento».
-      if (sinMovimiento || soloDeslizar.matches) {
+      // Con «reducir movimiento» se queda como carrusel deslizable.
+      if (sinMovimiento) {
         bloque.classList.add('is-swipe');
         pintar(0);
         return;
